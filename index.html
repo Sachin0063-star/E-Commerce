@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Your Premium Online Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            background: white;
+            color: #667eea;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        select, input {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="text"] {
+            width: 300px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0.7rem 0;
+            color: #333;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: #667eea;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .product-rating {
+            color: #ffa502;
+            margin: 0.7rem 0;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #5568d3;
+            transform: scale(1.02);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -450px;
+            top: 0;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 20px rgba(0,0,0,0.2);
+            transition: right 0.3s;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            background: #667eea;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-cart:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-price {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #667eea;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .quantity-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .remove-item:hover {
+            background: #e63946;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            border-top: 2px solid #eee;
+            background: #f9f9f9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #5568d3;
+            transform: scale(1.02);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .order-summary h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-total {
+            border-top: 2px solid #667eea;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #667eea;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #2ecc71;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo" onclick="showHome()">🛒 ShopHub</div>
+            <ul class="nav-links">
+                <li><a onclick="showHome()">Home</a></li>
+                <li><a onclick="filterByCategory('all')">All Products</a></li>
+                <li><a onclick="filterByCategory('electronics')">Electronics</a></li>
+                <li><a onclick="filterByCategory('fashion')">Fashion</a></li>
+                <li><a onclick="filterByCategory('home')">Home & Living</a></li>
+                <li><a onclick="filterByCategory('sports')">Sports</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="icon-btn" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <h1>Welcome to ShopHub</h1>
+        <p>Discover Premium Products at Unbeatable Prices</p>
+        <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            ✓ Item added to cart successfully!
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>Category:</label>
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="all">All Products</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home & Living</option>
+                    <option value="sports">Sports & Outdoors</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Sort by:</label>
+                <select id="sortFilter" onchange="applyFilters()">
+                    <option value="default">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Search:</label>
+                <input type="text" id="searchInput" placeholder="Search products..." oninput="applyFilters()">
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-modal" onclick="closeCheckoutModal()">✕</button>
+            </div>
+            <form id="checkoutForm" onsubmit="completeOrder(event)">
+                <h3>Shipping Information</h3>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" required placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-group">
+                    <label>Address *</label>
+                    <input type="text" required placeholder="123 Main Street">
+                </div>
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" required placeholder="New York">
+                </div>
+                <div class="form-group">
+                    <label>Postal Code *</label>
+                    <input type="text" required placeholder="10001">
+                </div>
+
+                <h3 style="margin-top: 2rem;">Payment Method</h3>
+                <div class="form-group">
+                    <label>Payment Type *</label>
+                    <select required>
+                        <option value="">Select payment method</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="orderSummaryItems"></div>
+                    <div class="summary-item">
+                        <span>Subtotal:</span>
+                        <span id="summarySubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping:</span>
+                        <span>$10.00</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Total:</span>
+                        <span id="summaryTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1.5rem;">Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Expanded Products Database with Real Images
+        const products = [
+            // Electronics
+            { id: 1, name: "Wireless Headphones Pro", category: "electronics", price: 129.99, rating: 4.8, description: "Premium noise-cancelling headphones with 30-hour battery life", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" },
+            { id: 2, name: "Smart Watch Ultra", category: "electronics", price: 299.99, rating: 4.7, description: "Advanced fitness tracking with AMOLED display", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" },
+            { id: 3, name: "Bluetooth Speaker", category: "electronics", price: 79.99, rating: 4.6, description: "Portable waterproof speaker with 360° sound", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop" },
+            { id: 4, name: "Wireless Mouse", category: "electronics", price: 39.99, rating: 4.5, description: "Ergonomic design with precision tracking", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop" },
+            { id: 5, name: "USB-C Hub", category: "electronics", price: 49.99, rating: 4.4, description: "7-in-1 multiport adapter for laptops", image: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=400&h=300&fit=crop" },
+            { id: 6, name: "Wireless Earbuds", category: "electronics", price: 89.99, rating: 4.7, description: "True wireless with active noise cancellation", image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop" },
+            { id: 7, name: "Portable Charger", category: "electronics", price: 34.99, rating: 4.5, description: "20000mAh power bank with fast charging", image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=300&fit=crop" },
+            { id: 8, name: "LED Desk Lamp", category: "electronics", price: 45.99, rating: 4.6, description: "Smart lamp with adjustable brightness", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=300&fit=crop" },
+
+            // Fashion
+            { id: 9, name: "Classic Sneakers", category: "fashion", price: 89.99, rating: 4.8, description: "Comfortable all-day wear sneakers", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop" },
+            { id: 10, name: "Leather Backpack", category: "fashion", price: 119.99, rating: 4.7, description: "Premium leather with laptop compartment", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop" },
+            { id: 11, name: "Denim Jacket", category: "fashion", price: 79.99, rating: 4.6, description: "Classic fit with vintage wash", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=300&fit=crop" },
+            { id: 12, name: "Sunglasses", category: "fashion", price: 59.99, rating: 4.5, description: "UV protection polarized lenses", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&h=300&fit=crop" },
+            { id: 13, name: "Leather Belt", category: "fashion", price: 39.99, rating: 4.4, description: "Genuine leather with reversible design", image: "https://images.unsplash.com/photo-1624222247344-ed003ab941b6?w=400&h=300&fit=crop" },
+            { id: 14, name: "Canvas Tote Bag", category: "fashion", price: 29.99, rating: 4.6, description: "Eco-friendly reusable shopping bag", image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=300&fit=crop" },
+            { id: 15, name: "Wrist Watch", category: "fashion", price: 149.99, rating: 4.8, description: "Minimalist design with leather strap", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=300&fit=crop" },
+            { id: 16, name: "Baseball Cap", category: "fashion", price: 24.99, rating: 4.3, description: "Adjustable cotton cap", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=300&fit=crop" },
+
+            // Home & Living
+            { id: 17, name: "Coffee Maker", category: "home", price: 89.99, rating: 4.7, description: "Programmable drip coffee maker", image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400&h=300&fit=crop" },
+            { id: 18, name: "Throw Pillow Set", category: "home", price: 34.99, rating: 4.5, description: "Decorative cushion covers set of 4", image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=400&h=300&fit=crop" },
+            { id: 19, name: "Wall Clock", category: "home", price: 44.99, rating: 4.6, description: "Modern silent wall clock", image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=400&h=300&fit=crop" },
+            { id: 20, name: "Aromatherapy Diffuser", category: "home", price: 39.99, rating: 4.7, description: "Ultrasonic essential oil diffuser", image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=300&fit=crop" },
+            { id: 21, name: "Ceramic Vase", category: "home", price: 29.99, rating: 4.4, description: "Handcrafted decorative vase", image: "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=400&h=300&fit=crop" },
+            { id: 22, name: "Table Lamp", category: "home", price: 54.99, rating: 4.6, description: "Modern bedside reading lamp", image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400&h=300&fit=crop" },
+            { id: 23, name: "Storage Basket", category: "home", price: 27.99, rating: 4.3, description: "Woven cotton rope basket", image: "https://images.unsplash.com/photo-1610893898796-f5d51d568b5f?w=400&h=300&fit=crop" },
+            { id: 24, name: "Candle Set", category: "home", price: 32.99, rating: 4.7, description: "Scented soy candles set of 3", image: "https://images.unsplash.com/photo-1602874801006-82c451d3b5e8?w=400&h=300&fit=crop" },
+
+            // Sports & Outdoors
+            { id: 25, name: "Yoga Mat", category: "sports", price: 34.99, rating: 4.8, description: "Non-slip exercise mat with carrying strap", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=300&fit=crop" },
+            { id: 26, name: "Dumbbells Set", category: "sports", price: 79.99, rating: 4.6, description: "Adjustable weight dumbbells pair", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=300&fit=crop" },
+            { id: 27, name: "Water Bottle", category: "sports", price: 24.99, rating: 4.7, description: "Insulated stainless steel 32oz", image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=300&fit=crop" },
+            { id: 28, name: "Resistance Bands", category: "sports", price: 19.99, rating: 4.5, description: "Set of 5 workout resistance bands", image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&h=300&fit=crop" },
+            { id: 29, name: "Jump Rope", category: "sports", price: 14.99, rating: 4.4, description: "Speed jump rope with counter", image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&h=300&fit=crop" },
+            { id: 30, name: "Gym Bag", category: "sports", price: 44.99, rating: 4.6, description: "Durable sports duffel bag", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop" },
+            { id: 31, name: "Foam Roller", category: "sports", price: 29.99, rating: 4.5, description: "High-density muscle roller", image: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&h=300&fit=crop" },
+            { id: 32, name: "Sports Watch", category: "sports", price: 159.99, rating: 4.8, description: "GPS running watch with heart rate monitor", image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&h=300&fit=crop" },
+
+            // More Electronics
+            { id: 33, name: "Laptop Stand", category: "electronics", price: 54.99, rating: 4.6, description: "Adjustable aluminum laptop holder", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop" },
+            { id: 34, name: "Mechanical Keyboard", category: "electronics", price: 119.99, rating: 4.9, description: "RGB backlit gaming keyboard", image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=300&fit=crop" },
+            { id: 35, name: "Webcam HD", category: "electronics", price: 69.99, rating: 4.5, description: "1080p video conferencing camera", image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop" },
+            { id: 36, name: "Phone Stand", category: "electronics", price: 19.99, rating: 4.4, description: "Adjustable desktop phone holder", image: "https://images.unsplash.com/photo-1616043109400-7cdf15fa7c41?w=400&h=300&fit=crop" },
+
+            // More Fashion
+            { id: 37, name: "Leather Wallet", category: "fashion", price: 49.99, rating: 4.7, description: "Slim bifold wallet with RFID blocking", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=300&fit=crop" },
+            { id: 38, name: "Winter Scarf", category: "fashion", price: 34.99, rating: 4.5, description: "Soft cashmere blend scarf", image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=400&h=300&fit=crop" },
+            { id: 39, name: "Crossbody Bag", category: "fashion", price: 64.99, rating: 4.6, description: "Compact leather crossbody purse", image: "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=400&h=300&fit=crop" },
+            { id: 40, name: "Running Shoes", category: "fashion", price: 109.99, rating: 4.8, description: "Lightweight athletic running shoes", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" },
+
+            // More Home & Living
+            { id: 41, name: "Picture Frame Set", category: "home", price: 39.99, rating: 4.5, description: "Gallery wall frame set of 7", image: "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=400&h=300&fit=crop" },
+            { id: 42, name: "Blanket Throw", category: "home", price: 44.99, rating: 4.7, description: "Cozy fleece throw blanket", image: "https://images.unsplash.com/photo-1631047784383-5e1c6d8e2456?w=400&h=300&fit=crop" },
+            { id: 43, name: "Plant Pot Set", category: "home", price: 27.99, rating: 4.4, description: "Ceramic planters set of 3", image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&h=300&fit=crop" },
+            { id: 44, name: "Bathroom Scale", category: "home", price: 34.99, rating: 4.6, description: "Digital smart body scale", image: "https://images.unsplash.com/photo-1574887427561-d3d5d58c9273?w=400&h=300&fit=crop" },
+            { id: 45, name: "Wall Mirror", category: "home", price: 69.99, rating: 4.7, description: "Round decorative wall mirror", image: "https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&h=300&fit=crop" },
+            { id: 46, name: "Kitchen Organizer", category: "home", price: 29.99, rating: 4.5, description: "Multi-tier spice rack organizer", image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=300&fit=crop" },
+            { id: 47, name: "Bedside Table", category: "home", price: 89.99, rating: 4.6, description: "Modern nightstand with drawer", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop" },
+            { id: 48, name: "Rug Mat", category: "home", price: 79.99, rating: 4.5, description: "Soft area rug for living room", image: "https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&h=300&fit=crop" }
+        ];
+
+        // Cart State
+        let cart = [];
+        let filteredProducts = [...products];
+
+        // Initialize
+        function init() {
+            renderProducts();
+            updateCartUI();
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-rating">${'⭐'.repeat(Math.floor(product.rating))} ${product.rating}</div>
+                        <div class="product-price">${product.price.toFixed(2)}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showSuccessMessage();
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toFixed(2)}</div>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="quantity-value">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            filteredProducts = products.filter(product => {
+                const matchesCategory = category === 'all' || product.category === category;
+                const matchesSearch = product.name.toLowerCase().includes(search) || 
+                                    product.description.toLowerCase().includes(search);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Sorting
+            if (sort === 'price-low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sort === 'price-high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sort === 'name') {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sort === 'rating') {
+                filteredProducts.sort((a, b) => b.rating - a.rating);
+            }
+
+            renderProducts();
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            applyFilters();
+            scrollToProducts();
+        }
+
+        // Scroll to Products
+        function scrollToProducts() {
+            document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show Home
+        function showHome() {
+            document.getElementById('heroSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show Success Message
+        function showSuccessMessage() {
+            const msg = document.getElementById('successMessage');
+            msg.classList.add('show');
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open Checkout Modal
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Please add items before checkout.');
+                return;
+            }
+
+            const modal = document.getElementById('checkoutModal');
+            const summaryItems = document.getElementById('orderSummaryItems');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 10;
+            const total = subtotal + shipping;
+
+            summaryItems.innerHTML = cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.name} × ${item.quantity}</span>
+                    <span>${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('summarySubtotal').textContent = `${subtotal.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `${total.toFixed(2)}`;
+
+            modal.classList.add('open');
+        }
+
+        // Close Checkout Modal
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('open');
+        }
+
+        // Complete Order
+        function completeOrder(event) {
+            event.preventDefault();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 10;
+            alert(`🎉 Order Placed Successfully!\n\nTotal Amount: ${total.toFixed(2)}\n\nThank you for shopping with ShopHub!\nYou will receive a confirmation email shortly.`);
+            cart = [];git
+            updateCartUI();
+            closeCheckoutModal();
+            toggleCart();
+            document.getElementById('checkoutForm').reset();
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
